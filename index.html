@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>生物 一問一答 Webアプリ</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #656d76;
+    --line: #d8dee4;
+    --accent: #1f2328;
+    --ok-bg: #e6f7ed;
+    --ok-bd: #2e9e5b;
+    --ng-bg: #fdecec;
+    --ng-bd: #d93838;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 780px; margin: 24px auto; padding: 0 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  .toolbar, .subbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  button, select, textarea {
+    font: inherit;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+  }
+  button { padding: 8px 13px; cursor: pointer; }
+  button:hover { background: #f0f2f5; }
+  button.active, button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  select { padding: 8px 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 10px;
+  }
+  .meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tag { background: #eef1f5; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  .qtext { font-size: 17px; font-weight: 600; margin: 12px 0 16px; }
+  .choice { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 11px 14px; }
+  .choice.ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+  .choice.ng { background: var(--ng-bg); border-color: var(--ng-bd); }
+  textarea { width: 100%; min-height: 96px; padding: 10px; box-sizing: border-box; }
+  .box { margin-top: 14px; padding: 12px 14px; background: #f6f8fa; border-radius: 10px; font-size: 14px; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+  .paste-area { margin-top: 8px; min-height: 120px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+  .hidden-input { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>生物 一問一答 Webアプリ</h1>
+
+  <div class="toolbar">
+    <select id="unitSelect" title="単元選択">
+      <option value="./data/kiso6.json">基6 自律神経・ホルモン</option>
+    </select>
+    <button id="modeAll" class="active">全問</button>
+    <button id="modeReview">要復習 (<span id="reviewCount">0</span>)</button>
+    <button id="shuffleChoicesBtn" class="active">選択肢シャッフル: ON</button>
+  </div>
+
+  <div class="subbar">
+    <button id="loadFileBtn">JSONファイル読込</button>
+    <input id="fileInput" class="hidden-input" type="file" accept=".json,application/json" />
+    <button id="exportReviewBtn">要復習を書き出し</button>
+    <button id="importReviewBtn">要復習を読込</button>
+    <input id="importReviewInput" class="hidden-input" type="file" accept=".json,application/json" />
+    <button id="resetReviewBtn">要復習リセット</button>
+  </div>
+
+  <div class="meta" id="status">読み込み中...</div>
+  <div class="card" id="card"></div>
+
+  <details>
+    <summary>JSONを直接貼り付けて読み込む（ローカル検証用）</summary>
+    <textarea id="pasteJson" class="paste-area" placeholder='{"unitId":"kiso6","title":"...","questions":[...]}'></textarea>
+    <div class="subbar" style="margin-top:8px;">
+      <button id="applyPasteBtn" class="primary">このJSONを反映</button>
+    </div>
+  </details>
+</div>
+
+<script>
+const STORAGE_KEY = "bio_webapp_review_v1";
+let reviewIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+let currentUnit = null;
+let mode = "all"; // "all" | "review"
+let shuffleChoices = true;
+let pool = [];
+let idx = 0;
+let answered = false;
+
+const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
+
+function saveReview() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...reviewIds]));
+  document.getElementById("reviewCount").textContent = reviewIds.size;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildChoicePairs(item) {
+  const pairs = (item.choices || []).map((text, origIdx) => ({ text, origIdx }));
+  return shuffleChoices ? shuffle(pairs) : pairs;
+}
+
+function rebuildPool() {
+  saveReview();
+  document.getElementById("modeAll").classList.toggle("active", mode === "all");
+  document.getElementById("modeReview").classList.toggle("active", mode === "review");
+
+  const questions = currentUnit?.questions || [];
+  const filtered = mode === "review"
+    ? questions.filter((q) => reviewIds.has(q.id))
+    : questions;
+
+  pool = shuffle(filtered);
+  idx = 0;
+  answered = false;
+  render();
+}
+
+function render() {
+  const card = document.getElementById("card");
+  const status = document.getElementById("status");
+
+  if (!currentUnit) {
+    status.textContent = "未読込";
+    card.innerHTML = "<p>問題JSONを読み込んでください。</p>";
+    return;
+  }
+
+  if (pool.length === 0) {
+    status.textContent = `${currentUnit.title}｜対象 0問`;
+    card.innerHTML = mode === "review"
+      ? "<p>この条件で要復習の問題はありません。</p>"
+      : "<p>問題データが空です。</p>";
+    return;
+  }
+
+  if (idx >= pool.length) {
+    status.textContent = `${currentUnit.title}｜完了（${pool.length}問）`;
+    card.innerHTML = `
+      <p>ひと通り終わりました。</p>
+      <button class="primary" onclick="rebuildPool()">もう一周する</button>
+    `;
+    return;
+  }
+
+  answered = false;
+  const item = pool[idx];
+  const isReview = reviewIds.has(item.id);
+  status.textContent = `${currentUnit.title}｜${idx + 1} / ${pool.length}`;
+
+  if (item.type === "essay") {
+    card.innerHTML = `
+      <div class="meta">
+        <span class="tag">${currentUnit.level || "生物"}</span>
+        <span class="tag">No.${item.num ?? ""}</span>
+        <span class="tag">記述・配点 ${item.maxScore ?? 10}</span>
+        ${isReview ? '<span class="tag">要復習</span>' : ""}
+      </div>
+      <div class="qtext">${item.q}</div>
+      <textarea id="essayInput" placeholder="解答を入力してください"></textarea>
+      <div class="subbar" style="margin-top:10px;">
+        <button class="primary" id="gradeEssayBtn">部分点採点する</button>
+      </div>
+      <div id="feedback"></div>
+    `;
+    document.getElementById("gradeEssayBtn").onclick = () => gradeEssay(item);
+    return;
+  }
+
+  const pairs = buildChoicePairs(item);
+  card.innerHTML = `
+    <div class="meta">
+      <span class="tag">${currentUnit.level || "生物"}</span>
+      <span class="tag">No.${item.num ?? ""}</span>
+      <span class="tag">選択式</span>
+      ${isReview ? '<span class="tag">要復習</span>' : ""}
+    </div>
+    <div class="qtext">${item.q}</div>
+    <div id="choices"></div>
+    <div id="feedback"></div>
+  `;
+
+  const choicesEl = document.getElementById("choices");
+  pairs.forEach((p, i) => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = `${i + 1}. ${p.text}`;
+    btn.onclick = () => gradeMcq(p.origIdx, btn, choicesEl, item);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function gradeMcq(origIdx, btn, choicesEl, item) {
+  if (answered) return;
+  answered = true;
+
+  const isCorrect = origIdx === item.answer;
+  const allBtns = [...choicesEl.querySelectorAll("button")];
+
+  if (isCorrect) {
+    btn.classList.add("ok");
+    if (mode === "review") reviewIds.delete(item.id);
+  } else {
+    btn.classList.add("ng");
+    reviewIds.add(item.id);
+    // 正解ボタンをハイライト
+    const pairs = buildChoicePairs(item);
+    const correctText = item.choices?.[item.answer];
+    allBtns.forEach((b) => {
+      if (b.textContent.endsWith(`. ${correctText}`)) b.classList.add("ok");
+    });
+    void pairs;
+  }
+  saveReview();
+
+  document.getElementById("feedback").innerHTML = `
+    <div class="box">
+      <strong>${isCorrect ? "正解" : "不正解（要復習に追加）"}</strong><br>
+      ${item.exp || ""}
+    </div>
+    <div class="subbar" style="margin-top:12px;">
+      <button class="primary" onclick="idx++; render();">次の問題へ</button>
+    </div>
+  `;
+}
+
+function gradeEssay(item) {
+  if (answered) return;
+  answered = true;
+
+  const maxScore = item.maxScore ?? 10;
+  const text = norm(document.getElementById("essayInput").value);
+  let score = 0;
+  const lines = [];
+
+  for (const r of (item.rubric || [])) {
+    const hit = (r.anyOf || []).some((k) => text.includes(norm(k)));
+    if (hit) {
+      score += r.pts || 0;
+      lines.push(`＋${r.pts || 0}点：${r.label}`);
+    } else {
+      lines.push(`× 0点：${r.label}`);
+    }
+  }
+  for (const p of (item.penalties || [])) {
+    if (text.includes(norm(p.word))) {
+      score -= p.pts || 0;
+      lines.push(`－${p.pts || 0}点：「${p.word}」${p.reason ? `（${p.reason}）` : ""}`);
+    }
+  }
+  score = Math.max(0, Math.min(maxScore, score));
+
+  if (score < maxScore) {
+    reviewIds.add(item.id);
+  } else if (mode === "review") {
+    reviewIds.delete(item.id);
+  }
+  saveReview();
+
+  document.getElementById("feedback").innerHTML = `
+    <div class="box">
+      <strong>自動採点：${score} / ${maxScore} 点</strong>
+      <ul>${lines.map((l) => `<li>${l}</li>`).join("")}</ul>
+      <div><strong>模範解答：</strong>${item.model || ""}</div>
+    </div>
+    <div class="subbar" style="margin-top:12px;">
+      <button class="primary" onclick="idx++; render();">次の問題へ</button>
+    </div>
+  `;
+}
+
+async function loadUnitFromUrl(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    currentUnit = await res.json();
+    rebuildPool();
+  } catch (e) {
+    currentUnit = null;
+    document.getElementById("status").textContent = "JSON自動読込に失敗（下の貼り付け／ファイル読込を使ってください）";
+    document.getElementById("card").innerHTML = `<p>理由: ${e.message}</p>`;
+  }
+}
+
+document.getElementById("modeAll").onclick = () => { mode = "all"; rebuildPool(); };
+document.getElementById("modeReview").onclick = () => { mode = "review"; rebuildPool(); };
+document.getElementById("shuffleChoicesBtn").onclick = (e) => {
+  shuffleChoices = !shuffleChoices;
+  e.target.textContent = `選択肢シャッフル: ${shuffleChoices ? "ON" : "OFF"}`;
+  rebuildPool();
+};
+
+document.getElementById("unitSelect").onchange = (e) => loadUnitFromUrl(e.target.value);
+
+document.getElementById("loadFileBtn").onclick = () => document.getElementById("fileInput").click();
+document.getElementById("fileInput").onchange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  currentUnit = JSON.parse(await file.text());
+  rebuildPool();
+};
+
+document.getElementById("applyPasteBtn").onclick = () => {
+  try {
+    currentUnit = JSON.parse(document.getElementById("pasteJson").value);
+    rebuildPool();
+  } catch (err) {
+    alert("JSONの形式が正しくありません: " + err.message);
+  }
+};
+
+document.getElementById("exportReviewBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify([...reviewIds], null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "bio_review_ids.json";
+  a.click();
+};
+
+document.getElementById("importReviewBtn").onclick = () => document.getElementById("importReviewInput").click();
+document.getElementById("importReviewInput").onchange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const arr = JSON.parse(await file.text());
+  reviewIds = new Set(Array.isArray(arr) ? arr : []);
+  saveReview();
+  rebuildPool();
+};
+
+document.getElementById("resetReviewBtn").onclick = () => {
+  if (!confirm("要復習の記録をリセットしますか？")) return;
+  reviewIds.clear();
+  saveReview();
+  rebuildPool();
+};
+
+saveReview();
+loadUnitFromUrl(document.getElementById("unitSelect").value);
+</script>
+</body>
+</html>
