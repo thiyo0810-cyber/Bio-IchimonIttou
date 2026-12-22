@@ -1,0 +1,422 @@
+{
+  "unitId": "kiso6",
+  "title": "基6 自律神経・ホルモン",
+  "level": "生物基礎",
+  "questions": [
+    {
+      "id": "k6_187",
+      "num": 187,
+      "type": "mcq",
+      "q": "神経系を構成する細胞は何か。",
+      "choices": ["神経細胞", "グリア細胞", "シュワン細胞", "受容細胞"],
+      "answer": 0,
+      "exp": "解答：神経細胞[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)"
+    },
+    {
+      "id": "k6_188",
+      "num": 188,
+      "type": "mcq",
+      "q": "神経細胞は長い突起をもつ。この突起に沿って伝わる信号を何というか。",
+      "choices": ["興奮", "反射", "シナプス", "ホルモン"],
+      "answer": 0,
+      "exp": "解答：興奮[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)"
+    },
+    {
+      "id": "k6_189",
+      "num": 189,
+      "type": "mcq",
+      "q": "脳や脊髄のような神経細胞が集まってできた神経系を何というか。",
+      "choices": ["中枢神経系", "末梢神経系", "自律神経系", "体性神経系"],
+      "answer": 0,
+      "exp": "解答：中枢神経系[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)"
+    },
+    {
+      "id": "k6_190",
+      "num": 190,
+      "type": "mcq",
+      "q": "189と体の各部をつなぐ神経系を何というか。",
+      "choices": ["末梢神経系", "中枢神経系", "自律神経系", "内分泌系"],
+      "answer": 0,
+      "exp": "解答：末梢神経系[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)"
+    },
+    {
+      "id": "k6_191",
+      "num": 191,
+      "type": "mcq",
+      "q": "中枢神経系で、体の各部と脳を連絡している部位はどこか。",
+      "choices": ["脊髄", "間脳", "視床下部", "延髄"],
+      "answer": 0,
+      "exp": "解答：脊髄[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)"
+    },
+    {
+      "id": "k6_192",
+      "num": 192,
+      "type": "mcq",
+      "q": "中枢神経系で、視床と視床下部に区別される部位はどこか。",
+      "choices": ["間脳", "脊髄", "延髄", "小脳"],
+      "answer": 0,
+      "exp": "解答：間脳[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)"
+    },
+    {
+      "id": "k6_193",
+      "num": 193,
+      "type": "mcq",
+      "q": "間脳の一部で、自律神経系の中枢としてはたらく部位はどこか。",
+      "choices": ["視床下部", "延髄", "脊髄", "中脳"],
+      "answer": 0,
+      "exp": "解答：視床下部[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span)"
+    },
+    {
+      "id": "k6_194",
+      "num": 194,
+      "num_note": "",
+      "type": "mcq",
+      "q": "中枢神経系で、呼吸運動,心臓の拍動を調節する部位はどこか。",
+      "choices": ["延髄", "視床下部", "間脳", "脊髄"],
+      "answer": 0,
+      "exp": "解答：延髄[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span)"
+    },
+    {
+      "id": "k6_195",
+      "num": 195,
+      "type": "mcq",
+      "q": "末梢神経系で、運動や感覚に関係した神経系は何か。",
+      "choices": ["体性神経系", "自律神経系", "交感神経", "副交感神経"],
+      "answer": 0,
+      "exp": "解答：体性神経系[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span)"
+    },
+    {
+      "id": "k6_196",
+      "num": 196,
+      "type": "mcq",
+      "q": "末梢神経系で、内臓などを支配し、体内環境を調節する神経系は何か。",
+      "choices": ["自律神経系", "体性神経系", "感覚神経", "運動神経"],
+      "answer": 0,
+      "exp": "解答：自律神経系[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span)"
+    },
+    {
+      "id": "k6_197",
+      "num": 197,
+      "type": "mcq",
+      "q": "自律神経系を構成する2つの神経は、何と何か。",
+      "choices": ["交感神経・副交感神経", "中枢神経・末梢神経", "感覚神経・運動神経", "交感神経・体性神経"],
+      "answer": 0,
+      "exp": "解答：交感神経 副交感神経[span_23](start_span)[span_23](end_span)[span_24](start_span)[span_24](end_span)"
+    },
+    {
+      "id": "k6_198",
+      "num": 198,
+      "type": "mcq",
+      "q": "197のうち、脊髄の胸と腰の部分から出ている神経は何か。",
+      "choices": ["交感神経", "副交感神経", "体性神経", "感覚神経"],
+      "answer": 0,
+      "exp": "解答：交感神経[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span)"
+    },
+    {
+      "id": "k6_199",
+      "num": 199,
+      "type": "mcq",
+      "q": "197のうち、中脳・延髄・脊髄の最下部から出ている神経は何か。",
+      "choices": ["副交感神経", "交感神経", "体性神経", "運動神経"],
+      "answer": 0,
+      "exp": "解答：副交感神経[span_27](start_span)[span_27](end_span)[span_28](start_span)[span_28](end_span)"
+    },
+    {
+      "id": "k6_200",
+      "num": 200,
+      "type": "mcq",
+      "q": "器官や臓器の多くは交感神経と副交感神経の両方から制御されている。この2つの神経がもつ互いに反対の作用を何というか。",
+      "choices": ["拮抗的な作用", "フィードバック", "同調作用", "相乗作用"],
+      "answer": 0,
+      "exp": "解答：拮抗的な作用[span_29](start_span)[span_29](end_span)[span_30](start_span)[span_30](end_span)"
+    },
+    {
+      "id": "k6_201",
+      "num": 201,
+      "type": "mcq",
+      "q": "興奮状態にあるときや、精神的、身体的に活動を活発にするときにはたらく自律神経は何か。",
+      "choices": ["交感神経", "副交感神経", "体性神経", "感覚神経"],
+      "answer": 0,
+      "exp": "解答：交感神経[span_31](start_span)[span_31](end_span)[span_32](start_span)[span_32](end_span)"
+    },
+    {
+      "id": "k6_202",
+      "num": 202,
+      "type": "mcq",
+      "q": "食事や休息のときなどにはたらく自律神経は何か。",
+      "choices": ["副交感神経", "交感神経", "体性神経", "運動神経"],
+      "answer": 0,
+      "exp": "解答：副交感神経[span_33](start_span)[span_33](end_span)[span_34](start_span)[span_34](end_span)"
+    },
+    {
+      "id": "k6_203",
+      "num": 203,
+      "type": "mcq",
+      "q": "ホルモンを分泌する器官を何というか。",
+      "choices": ["内分泌腺", "外分泌腺", "標的器官", "排出管"],
+      "answer": 0,
+      "exp": "解答：内分泌腺[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span)"
+    },
+    {
+      "id": "k6_204",
+      "num": 204,
+      "type": "mcq",
+      "q": "内分泌腺から血液中に放出される物質で、低濃度でほかの器官や細胞に効果的に作用する物質を何というか。",
+      "choices": ["ホルモン", "酵素", "抗体", "神経伝達物質"],
+      "answer": 0,
+      "exp": "解答：ホルモン[span_37](start_span)[span_37](end_span)[span_38](start_span)[span_38](end_span)"
+    },
+    {
+      "id": "k6_205",
+      "num": 205,
+      "type": "mcq",
+      "q": "ホルモンを使って体内環境を調節するしくみをもった器官や組織の集まりを何というか。",
+      "choices": ["内分泌系", "自律神経系", "免疫系", "循環系"],
+      "answer": 0,
+      "exp": "解答：内分泌系[span_39](start_span)[span_39](end_span)[span_40](start_span)[span_40](end_span)"
+    },
+    {
+      "id": "k6_206",
+      "num": 206,
+      "type": "mcq",
+      "q": "汗腺・乳腺・だ腺のように物質を体外に分泌する器官を何というか。",
+      "choices": ["外分泌腺", "内分泌腺", "標的器官", "神経分泌細胞"],
+      "answer": 0,
+      "exp": "解答：外分泌腺[span_41](start_span)[span_41](end_span)[span_42](start_span)[span_42](end_span)"
+    },
+    {
+      "id": "k6_207",
+      "num": 207,
+      "type": "mcq",
+      "q": "外分泌腺には、物質を体外に分泌するための管が見られる。この管を何というか。",
+      "choices": ["排出管", "毛細血管", "神経繊維", "集合管"],
+      "answer": 0,
+      "exp": "解答：排出管[span_43](start_span)[span_43](end_span)[span_44](start_span)[span_44](end_span)"
+    },
+    {
+      "id": "k6_208",
+      "num": 208,
+      "type": "mcq",
+      "q": "ホルモンが作用を及ぼす器官を何というか。",
+      "choices": ["標的器官", "内分泌腺", "外分泌腺", "中枢神経"],
+      "answer": 0,
+      "exp": "解答：標的器官[span_45](start_span)[span_45](end_span)[span_46](start_span)[span_46](end_span)"
+    },
+    {
+      "id": "k6_209",
+      "num": 209,
+      "type": "mcq",
+      "q": "標的器官には、特定のホルモンにだけ反応できる細胞がある。この細胞を何というか。",
+      "choices": ["標的細胞", "神経分泌細胞", "グリア細胞", "A細胞"],
+      "answer": 0,
+      "exp": "解答：標的細胞[span_47](start_span)[span_47](end_span)[span_48](start_span)[span_48](end_span)"
+    },
+    {
+      "id": "k6_210",
+      "num": 210,
+      "type": "mcq",
+      "q": "標的細胞は特定のホルモンにだけ強く結合できるタンパク質をもつ。このタンパク質を何というか。",
+      "choices": ["受容体", "酵素", "抗体", "ヘモグロビン"],
+      "answer": 0,
+      "exp": "解答：受容体[span_49](start_span)[span_49](end_span)[span_50](start_span)[span_50](end_span)"
+    },
+    {
+      "id": "k6_211",
+      "num": 211,
+      "type": "mcq",
+      "q": "神経細胞が分泌細胞に変化したもので、ホルモンを分泌する細胞を何というか。",
+      "choices": ["神経分泌細胞", "標的細胞", "B細胞", "シュワン細胞"],
+      "answer": 0,
+      "exp": "解答：神経分泌細胞[span_51](start_span)[span_51](end_span)[span_52](start_span)[span_52](end_span)"
+    },
+    {
+      "id": "k6_213",
+      "num": 213,
+      "type": "mcq",
+      "q": "視床下部にある神経分泌細胞から分泌されるホルモンで、脳下垂体前葉の細胞を刺激し、別のホルモンの放出を促すホルモンは何か。",
+      "choices": ["放出ホルモン", "バソプレシン", "チロキシン", "インスリン"],
+      "answer": 0,
+      "exp": "解答：放出ホルモン[span_53](start_span)[span_53](end_span)[span_54](start_span)[span_54](end_span)"
+    },
+    {
+      "id": "k6_214",
+      "num": 214,
+      "type": "mcq",
+      "q": "成長ホルモンなど脳下垂体前葉から分泌されるホルモンを総称して何というか。",
+      "choices": ["脳下垂体前葉ホルモン", "放出ホルモン", "糖質コルチコイド", "鉱質コルチコイド"],
+      "answer": 0,
+      "exp": "解答：脳下垂体前葉ホルモン[span_55](start_span)[span_55](end_span)[span_56](start_span)[span_56](end_span)"
+    },
+    {
+      "id": "k6_215",
+      "num": 215,
+      "type": "mcq",
+      "q": "視床下部にある神経分泌細胞から神経繊維を通して脳下垂体後葉まで直接運ばれ、血液中に分泌されて腎臓の集合管に作用するホルモンは何か。",
+      "choices": ["バソプレシン", "チロキシン", "グルカゴン", "アドレナリン"],
+      "answer": 0,
+      "exp": "解答：バソプレシン[span_57](start_span)[span_57](end_span)[span_58](start_span)[span_58](end_span)"
+    },
+    {
+      "id": "k6_216",
+      "num": 216,
+      "type": "mcq",
+      "q": "甲状腺から分泌され、全身の代謝を高めるはたらきをもつホルモンは何か。",
+      "choices": ["チロキシン", "バソプレシン", "インスリン", "糖質コルチコイド"],
+      "answer": 0,
+      "exp": "解答：チロキシン[span_59](start_span)[span_59](end_span)[span_60](start_span)[span_60](end_span)"
+    },
+    {
+      "id": "k6_217",
+      "num": 217,
+      "type": "mcq",
+      "q": "脳下垂体前葉ホルモンで、甲状腺からのホルモンの分泌を促進するホルモンは何か。",
+      "choices": ["甲状腺刺激ホルモン", "放出ホルモン", "グルカゴン", "鉱質コルチコイド"],
+      "answer": 0,
+      "exp": "解答：甲状腺刺激ホルモン[span_61](start_span)[span_61](end_span)[span_62](start_span)[span_62](end_span)"
+    },
+    {
+      "id": "k6_218",
+      "num": 218,
+      "type": "mcq",
+      "q": "最終的な分泌物の効果が、前の段階に戻って作用を及ぼすことを何というか。",
+      "choices": ["フィードバック", "拮抗的な作用", "興奮", "再吸収"],
+      "answer": 0,
+      "exp": "解答：フィードバック[span_63](start_span)[span_63](end_span)[span_64](start_span)[span_64](end_span)"
+    },
+    {
+      "id": "k6_219",
+      "num": 219,
+      "type": "mcq",
+      "q": "ヒトの血糖値はほぼ一定に保たれているが、グルコースは血液100mL中に約何mgの濃度にあるか。",
+      "choices": ["100mg", "50mg", "200mg", "300mg"],
+      "answer": 0,
+      "exp": "解答：100mg[span_65](start_span)[span_65](end_span)[span_66](start_span)[span_66](end_span)"
+    },
+    {
+      "id": "k6_220",
+      "num": 220,
+      "type": "mcq",
+      "q": "血糖値が血液100mL中に200mgを超える高血糖になると、尿中にグルコースが排出されるような症状が見られる。このような病気を何というか。",
+      "choices": ["糖尿病", "バセドウ病", "貧血", "高血圧"],
+      "answer": 0,
+      "exp": "解答：糖尿病[span_67](start_span)[span_67](end_span)[span_68](start_span)[span_68](end_span)"
+    },
+    {
+      "id": "k6_221",
+      "num": 221,
+      "type": "mcq",
+      "q": "すい臓のランゲルハンス島のA細胞から分泌され、血糖値を上昇させるように作用するホルモンは何か。",
+      "choices": ["グルカゴン", "インスリン", "バソプレシン", "チロキシン"],
+      "answer": 0,
+      "exp": "解答：グルカゴン[span_69](start_span)[span_69](end_span)[span_70](start_span)[span_70](end_span)"
+    },
+    {
+      "id": "k6_222",
+      "num": 222,
+      "type": "mcq",
+      "q": "すい臓のランゲルハンス島のB細胞から分泌され、血糖値を低下させるように作用するホルモンは何か。",
+      "choices": ["インスリン", "グルカゴン", "アドレナリン", "糖質コルチコイド"],
+      "answer": 0,
+      "exp": "解答：インスリン[span_71](start_span)[span_71](end_span)[span_72](start_span)[span_72](end_span)"
+    },
+    {
+      "id": "k6_223",
+      "num": 223,
+      "type": "mcq",
+      "q": "副腎髄質から分泌され、血糖値を上昇させるように作用するホルモンは何か。",
+      "choices": ["アドレナリン", "糖質コルチコイド", "鉱質コルチコイド", "インスリン"],
+      "answer": 0,
+      "exp": "解答：アドレナリン[span_73](start_span)[span_73](end_span)[span_74](start_span)[span_74](end_span)"
+    },
+    {
+      "id": "k6_224",
+      "num": 224,
+      "type": "mcq",
+      "q": "副腎皮質から分泌され、タンパク質の分解を引き起こし、グルコースの合成を促進するホルモンは何か。",
+      "choices": ["糖質コルチコイド", "鉱質コルチコイド", "アドレナリン", "グルカゴン"],
+      "answer": 0,
+      "exp": "解答：糖質コルチコイド[span_75](start_span)[span_75](end_span)[span_76](start_span)[span_76](end_span)"
+    },
+    {
+      "id": "k6_225",
+      "num": 225,
+      "type": "mcq",
+      "q": "グルカゴンやアドレナリンの作用により血糖値が上昇する。これは、肝臓や筋肉で何が分解されてグルコースがつくられるためか。",
+      "choices": ["グリコーゲン", "デンプン", "セルロース", "脂肪"],
+      "answer": 0,
+      "exp": "解答：グリコーゲン[span_77](start_span)[span_77](end_span)[span_78](start_span)[span_78](end_span)"
+    },
+    {
+      "id": "k6_226",
+      "num": 226,
+      "type": "mcq",
+      "q": "体温が低いときに、皮膚の血管,立毛筋を収縮させ放熱量を減少させる。このとき、はたらく自律神経は何か。",
+      "choices": ["交感神経", "副交感神経", "体性神経", "感覚神経"],
+      "answer": 0,
+      "exp": "解答：交感神経[span_79](start_span)[span_79](end_span)[span_80](start_span)[span_80](end_span)"
+    },
+    {
+      "id": "k6_227",
+      "num": 227,
+      "type": "mcq",
+      "q": "体温が高いときに、汗腺から汗の分泌が促進される。このとき、はたらく自律神経は何か。",
+      "choices": ["交感神経", "副交感神経", "体性神経", "運動神経"],
+      "answer": 0,
+      "exp": "解答：交感神経[span_81](start_span)[span_81](end_span)[span_82](start_span)[span_82](end_span)"
+    },
+    {
+      "id": "k6_228",
+      "num": 228,
+      "type": "mcq",
+      "q": "新生児に多数みられ、脂肪をさかんに分解することで体温の上昇に大きく貢献する組織は何か。",
+      "choices": ["褐色脂肪組織", "白色脂肪組織", "骨格筋", "褐色骨髄"],
+      "answer": 0,
+      "exp": "解答：褐色脂肪組織[span_83](start_span)[span_83](end_span)[span_84](start_span)[span_84](end_span)"
+    },
+    {
+      "id": "k6_229",
+      "num": 229,
+      "type": "mcq",
+      "q": "228のはたらきを活性化する自律神経は何か。",
+      "choices": ["交感神経", "副交感神経", "体性神経", "感覚神経"],
+      "answer": 0,
+      "exp": "解答：交感神経[span_85](start_span)[span_85](end_span)[span_86](start_span)[span_86](end_span)"
+    },
+    {
+      "id": "k6_230",
+      "num": 230,
+      "type": "mcq",
+      "q": "細胞外液の無機塩類の濃度、血液の総量の変化は、どこで感知されるか。",
+      "choices": ["間脳", "延髄", "脊髄", "腎臓"],
+      "answer": 0,
+      "exp": "解答：間脳[span_87](start_span)[span_87](end_span)[span_88](start_span)[span_88](end_span)"
+    },
+    {
+      "id": "k6_231",
+      "num": 231,
+      "type": "mcq",
+      "q": "脳下垂体後葉から分泌され、腎臓での水の再吸収を促進させるホルモンは何か。",
+      "choices": ["バソプレシン", "鉱質コルチコイド", "糖質コルチコイド", "チロキシン"],
+      "answer": 0,
+      "exp": "解答：バソプレシン[span_89](start_span)[span_89](end_span)[span_90](start_span)[span_90](end_span)"
+    },
+    {
+      "id": "k6_232",
+      "num": 232,
+      "type": "mcq",
+      "q": "バソプレシンの作用により、排出される尿の量はどうなるか。",
+      "choices": ["少なくなる", "多くなる", "変わらない"],
+      "answer": 0,
+      "exp": "解答：少なくなる[span_91](start_span)[span_91](end_span)[span_92](start_span)[span_92](end_span)"
+    },
+    {
+      "id": "k6_233",
+      "num": 233,
+      "type": "mcq",
+      "q": "副腎皮質から分泌され、腎臓でのナトリウムイオンと水の再吸収を促進し、体内の無機塩類濃度を調節するホルモンは何か。",
+      "choices": ["鉱質コルチコイド", "糖質コルチコイド", "バソプレシン", "アドレナリン"],
+      "answer": 0,
+      "exp": "解答：鉱質コルチコイド[span_93](start_span)[span_93](end_span)[span_94](start_span)[span_94](end_span)"
+    }
+  ]
+}
